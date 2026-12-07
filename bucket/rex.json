@@ -1,0 +1,40 @@
+{
+    "version": "0.1.1-650",
+    "description": "Terminal workspace with tabs, panes, agents and a built-in Rex server (preview build).",
+    "homepage": "https://www.superlogical.com/rex/",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://blob.superlogical.com/public/rex-win32/preview/Rex-0.1.1-650-x64.exe#/Rex.exe",
+            "hash": "d06e2cf78dfbb663629871d7d3331c16c8b6224769a7638d7fc803974d1203a0"
+        }
+    },
+    "bin": [
+        [
+            "Rex.exe",
+            "rex"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Rex.exe",
+            "Rex"
+        ]
+    ],
+    "notes": [
+        "This is the preview channel; the app updates itself from its own appcast, so 'scoop update rex' may not match the running version.",
+        "Rex runs as a portable copy from the Scoop directory. Running 'rex --install' adds system integration but installs a second copy outside Scoop.",
+        "Configuration and state live under %LOCALAPPDATA%\\Superlogical\\Rex, outside the Scoop directory."
+    ],
+    "checkver": {
+        "url": "https://blob.superlogical.com/public/rex-win32/preview/appcast.xml",
+        "regex": "Rex-([\\d.]+-\\d+)-x64\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://blob.superlogical.com/public/rex-win32/preview/Rex-$version-x64.exe#/Rex.exe"
+            }
+        }
+    }
+}
