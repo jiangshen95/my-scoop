@@ -21,7 +21,30 @@
             "Rex"
         ]
     ],
+    "post_install": [
+        "# Windows only shows notifications for unpackaged apps when a Start Menu shortcut carries the app's AppUserModelID.",
+        "$startmenu = if ($global) { 'CommonStartMenu' } else { 'StartMenu' }",
+        "$shortcut = Join-Path ([Environment]::GetFolderPath($startmenu)) 'Programs\\Scoop Apps\\Rex.lnk'",
+        "if (Test-Path -LiteralPath $shortcut) {",
+        "    try {",
+        "        & \"$bucketsdir\\my-scoop\\scripts\\rex\\set-shortcut-aumid.ps1\" -ShortcutPath $shortcut -AppId 'Superlogical.Rex'",
+        "    } catch {",
+        "        warn \"Could not set the AppUserModelID on the Rex shortcut: $($_.Exception.Message)\"",
+        "    }",
+        "}",
+        "$aumidKey = 'HKCU:\\Software\\Classes\\AppUserModelId\\Superlogical.Rex'",
+        "New-Item -Path $aumidKey -Force | Out-Null",
+        "New-ItemProperty -Path $aumidKey -Name 'DisplayName' -Value 'Rex' -PropertyType String -Force | Out-Null"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    Remove-Item 'HKCU:\\Software\\Classes\\AppUserModelId\\Superlogical.Rex' -Recurse -Force -ErrorAction SilentlyContinue",
+            "}"
+        ]
+    },
     "notes": [
+        "The Start Menu shortcut is tagged with AppUserModelID Superlogical.Rex so Windows accepts its notifications.",
         "This is the preview channel; the app updates itself from its own appcast, so 'scoop update rex' may not match the running version.",
         "Rex runs as a portable copy from the Scoop directory. Running 'rex --install' adds system integration but installs a second copy outside Scoop.",
         "Configuration and state live under %LOCALAPPDATA%\\Superlogical\\Rex, outside the Scoop directory."
