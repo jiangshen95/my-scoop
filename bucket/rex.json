@@ -1,12 +1,12 @@
 {
-    "version": "0.1.1-879",
+    "version": "0.1.1-893",
     "description": "Terminal workspace with tabs, panes, agents and a built-in Rex server (preview build).",
     "homepage": "https://www.superlogical.com/rex/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://blob.superlogical.com/public/rex-win32/preview/Rex-0.1.1-879-x64.exe#/Rex.exe",
-            "hash": "da53a245d700a92202a2696087c3f3f898aca61f47499354a548d7060098836b"
+            "url": "https://blob.superlogical.com/public/rex-win32/preview/Rex-0.1.1-893-x64.exe#/Rex.exe",
+            "hash": "93479bd83419250bc987f04ad295eb1c8d27eb044bf39f745bfb567bdfc84c0d"
         }
     },
     "bin": [
