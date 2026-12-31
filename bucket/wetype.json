@@ -1,16 +1,16 @@
 {
-    "version": "3.0.5.21_3",
+    "version": "3.0.5.25_3",
     "description": "WeChat Input Method (微信输入法), a Chinese input method by Tencent.",
     "homepage": "https://z.weixin.qq.com/",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.5.21_3.exe#/WeTypeSetup.exe",
-            "hash": "9df58db0f79ae63f42dddffaf6bdb290e01826797d305bae494e33918b91719b"
+            "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.5.25_3.exe#/WeTypeSetup.exe",
+            "hash": "24758bc3ca23aac3a450347f25b69f6fa6ccf4815c8b413b83b563911ccab829"
         },
         "arm64": {
-            "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.5.21_3.exe#/WeTypeSetup.exe",
-            "hash": "9df58db0f79ae63f42dddffaf6bdb290e01826797d305bae494e33918b91719b"
+            "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.5.25_3.exe#/WeTypeSetup.exe",
+            "hash": "24758bc3ca23aac3a450347f25b69f6fa6ccf4815c8b413b83b563911ccab829"
         }
     },
     "installer": {
